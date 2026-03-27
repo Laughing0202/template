@@ -1,0 +1,250 @@
+% !TeX encoding = UTF-8
+% !TeX program = xelatex
+\documentclass[type=internal, language=chinese,object=xugudb]{cls/xugudoctmp}
+% 文档类型 type：internal | external
+% 语言 language： chinese | english
+% 面向对象 object：xugudb | yourongdb | shentongdb
+% **************************************
+% 配置项注意：
+%   1. 配置\xugusetup{}里面不要出现空行；
+%   2. 不需要的配置信息可以删除，删除后会显示内置默认值；
+%   3. 每一项配置参数用逗号，分开；
+%   4. 可使用"\"命令手动控制换行；
+%   6. 带星号为 language=english 的时候显示内容。
+% **************************************
+% 设置图片搜索路径
+\graphicspath{{cls/logos/}}
+
+% 跨平台字体配置（兼容 Linux 和 Windows）
+% 中文：黑体类型，英文：Arial
+\makeatletter
+\ifxetex
+% 检测操作系统
+\IfFileExists{/usr/share/fonts}{% Linux 系统
+% 英文字体设置为 Arial
+\setmainfont[AutoFakeBold,AutoFakeSlant]{Arial}
+% 中文字体设置为黑体类型
+\setCJKmainfont[AutoFakeBold,AutoFakeSlant]{Noto Sans CJK SC}
+\setCJKsansfont[AutoFakeBold]{Noto Sans CJK SC}
+\setCJKfamilyfont{zhkai}[AutoFakeBold]{LXGW WenKai}
+\setCJKfamilyfont{zhsong}[AutoFakeBold]{Noto Serif CJK SC}
+\setCJKfamilyfont{zhhei}[AutoFakeBold]{Noto Sans CJK SC}
+}{% Windows 系统
+% 英文字体设置为 Arial
+\setmainfont[AutoFakeBold,AutoFakeSlant]{Arial}
+% 中文字体设置为黑体类型
+\setCJKmainfont[AutoFakeBold,AutoFakeSlant]{SimHei}
+\setCJKsansfont[AutoFakeBold]{SimHei}
+\setCJKfamilyfont{zhkai}[AutoFakeBold]{KaiTi}
+\setCJKfamilyfont{zhsong}[AutoFakeBold]{SimSun}
+\setCJKfamilyfont{zhhei}[AutoFakeBold]{SimHei}
+}
+\fi
+\makeatother
+
+\xugusetup{
+% 文档标题和页眉页脚信息
+title = {\textbf{}},%文档标题格式：产品名称 产品版本号 \\换行 文档名称
+%title* = { },%英文标题
+version = {\textbf{文档版本}\ \ 01},%文档版本信息 Latex两个斜杠+空格表示连续空格
+date = {\textbf{发布日期}\ \ 2026-01-30},%发布日期
+header = {},%页眉
+%header* ={\CompanyEnglish },
+footer = {\CompanyChineses },%页脚
+%footer* ={\CompanyEnglish },
+company={\CompanyChineses },
+%company*={\CompanyEnglish },
+}
+% ******** 配置结束，文档内容开始 *******
+\begin{document}
+\maketitle
+\copyright
+\frontmatter
+% 前言内容
+\section*{概述}
+本文档由 Markdown 自动转换生成。
+
+\section*{读者对象}
+\begin{itemize}
+	\item 数据库管理员
+	\item 系统实施工程师
+\end{itemize}
+
+\section*{符号约定}
+% 这里可以固定使用您提供的符号约定表格，或者动态生成
+\begin{longtable}[l]{|p{0.208\textwidth}|p{0.742\textwidth}|}
+	\hline 
+	\rowcolor{lightgray}
+	\multicolumn{1}{|l|}{\textbf{符号}}
+	& \multicolumn{1}{l|}{\textbf{说明}} \\
+	\hline
+	\endfirsthead 
+	\hline 
+	\rowcolor{lightgray}
+	\multicolumn{1}{|l|}{\textbf{符号}}
+	& \multicolumn{1}{l|}{\textbf{说明}} \\
+	\hline
+	\endhead 
+	\multicolumn{2}{|r|}{{接下页}} \\ 
+	\hline
+	\endfoot 
+	\endlastfoot 
+	\includegraphics[width=2cm]{注意.png}  &  用于传递设备或环境安全警示信息，若不避免，可能会导致设备损坏、数据丢失、设备性能降低或其它不可预知的结果。 \\ \hline
+	\includegraphics[width=2cm]{说明.png}  &  对正文中重点信息的补充说明。“说明”不是安全警示信息，不涉及人身、设备及环境伤害信息。 \\ \hline
+\end{longtable}
+
+\section*{修改记录}
+\begin{longtable}[l]{|p{0.208\textwidth}|p{0.208\textwidth}|p{0.508\textwidth}|}
+	\hline 
+	\rowcolor{lightgray}
+	\multicolumn{1}{|l|}{\textbf{文档版本}}
+	& \multicolumn{1}{l|}{\textbf{发布日期}}
+	& \multicolumn{1}{l|}{\textbf{修改说明}} \\
+	\hline
+	\endfirsthead 
+	\hline 
+	\rowcolor{lightgray}
+	\multicolumn{1}{|l|}{\textbf{文档版本}}
+	& \multicolumn{1}{l|}{\textbf{发布日期}}
+	& \multicolumn{1}{l|}{\textbf{修改说明}} \\
+	\hline
+	\endhead 
+	\multicolumn{3}{|r|}{{接下页}} \\ 
+	\hline
+	\endfoot 
+	\endlastfoot 
+	01  &  	\today & 自动生成版本。 \\ \hline
+\end{longtable}
+\tableofcontents
+\mainmatter
+% ************** 正文部分 ***************
+\chapter{【流程搭建】OA 系统文档审批相关流程}
+
+\chapter{整体思路}
+
+<strong>文档审核流程</strong>：文档编纂人提交待审核文档 → 文档开发工程师初审 → 文档开发工程师发起 OA 流程 → 指派审核部门及人员 → 部门审核 → 汇总意见 → 修改定稿 → 发布归档
+
+\chapter{文档审核流程}
+
+\section{适用场景}
+
+\begin{itemize}
+\item 新文档发布前审核
+\item 文档重大修改后审核
+\item 跨部门文档合规性、准确性审核
+\end{itemize}
+
+\section{审核方向}
+
+\begin{itemize}
+\item 产品管理部：业务逻辑、功能描述准确
+\item 内核研发部： 技术点、参数、逻辑正确
+\item 技术服务部：易用性、客户视角、可理解性
+\end{itemize}
+
+\section{准备工作}
+
+文档开发工程师收到待审核文档后，1 个工作日内完成初步检查，检查内容聚焦基础合规性、完整性、标准性，具体包括：
+
+\begin{itemize}
+\item <strong>文档基础信息合规</strong>：名称、编号、版本号是否符合公司统一格式；
+\item <strong>文档内容完整性</strong>：无缺页、漏项、关键模块空白等问题，能支撑后续专业审核；
+\item <strong>文档格式规范性</strong>：符合公司文档统一格式要求（如字体、排版、目录等）；
+\item <strong>提交材料完整性</strong>：是否包含待审核文档主体、必要的修订记录、参考资料等，与流程要求的附件上传标准一致；
+\item <strong>与表单信息一致性</strong>：文档实际内容与 OA 表单中“本次修改/新增内容说明”描述匹配，无信息偏差。
+\end{itemize}
+
+\section{流程节点}
+
+\begin{longtable}[l]{|>{\raggedright\arraybackslash}p{0.17349397590361446\textwidth}|>{\raggedright\arraybackslash}p{0.17349397590361446\textwidth}|>{\raggedright\arraybackslash}p{0.17349397590361446\textwidth}|>{\raggedright\arraybackslash}p{0.17349397590361446\textwidth}|>{\raggedright\arraybackslash}p{0.17349397590361446\textwidth}|}
+	\hline 
+	\rowcolor{lightgray}
+	\multicolumn{1}{|p{0.17349397590361446\textwidth}|}{\textbf{序号}} & \multicolumn{1}{p{0.17349397590361446\textwidth}|}{\textbf{流程节点}} & \multicolumn{1}{p{0.17349397590361446\textwidth}|}{\textbf{涉及角色}} & \multicolumn{1}{p{0.17349397590361446\textwidth}|}{\textbf{相关人员}} & \multicolumn{1}{p{0.17349397590361446\textwidth}|}{\textbf{相关操作}} \\
+	\hline
+	\endfirsthead %1 第一页表头
+
+	\hline 
+	\rowcolor{lightgray}
+	\multicolumn{1}{|p{0.17349397590361446\textwidth}|}{\textbf{序号}} & \multicolumn{1}{p{0.17349397590361446\textwidth}|}{\textbf{流程节点}} & \multicolumn{1}{p{0.17349397590361446\textwidth}|}{\textbf{涉及角色}} & \multicolumn{1}{p{0.17349397590361446\textwidth}|}{\textbf{相关人员}} & \multicolumn{1}{p{0.17349397590361446\textwidth}|}{\textbf{相关操作}} \\
+	\hline
+	\endhead %2 续页表头
+
+	\multicolumn{5}{|r|}{{接下页}} \\ 
+	\hline
+
+	\endfoot %3 除最后一页表尾
+	\endlastfoot  %4 最后一页表尾
+	1 & 申请人发起 & 文档开发工程师 & 何青远、周彦彤 & 填写表单 \\ \hline
+	2 & 指派人员 & 部门领导 & 吴生勇/冯治龙/苏德财 & / \\ \hline
+	2.1 & 产品管理部指派人员 & 技术总监 & 吴生勇 & 加签 \\ \hline
+	2.2 & 内核研发部指派人员 & 总工程师 & 苏德财 & 加签 \\ \hline
+	2.3 & 技术服务部指派人员 & 部长 & 冯治龙 & 加签 \\ \hline
+	3 & 内容审核 & 指派人员 & / & / \\ \hline
+	3.1 & 产品管理部审核 & 指派人员 & / & 审批 + 处理意见 \\ \hline
+	3.2 & 内核研发部审核 & 指派人员 & / & 审批 + 处理意见 \\ \hline
+	3.3 & 技术服务部审核 & 指派人员 & / & 审批 + 处理意见 \\ \hline
+	4 & 意见汇总 & 文档开发工程师 & 何青远、周彦彤 & 审批 \\ \hline
+	5 & 内容调整 & 文档开发工程师 & 何青远、周彦彤 & 审批 \\ \hline
+	6 & 定稿发布 & 部门领导 & 吴生勇/冯治龙/苏德财 & 知会 \\ \hline
+\end{longtable}
+
+
+\section{OA 表单字段}
+
+\begin{longtable}[l]{|>{\raggedright\arraybackslash}p{0.14022757697456492\textwidth}|>{\raggedright\arraybackslash}p{0.14022757697456492\textwidth}|>{\raggedright\arraybackslash}p{0.14022757697456492\textwidth}|>{\raggedright\arraybackslash}p{0.14022757697456492\textwidth}|>{\raggedright\arraybackslash}p{0.14022757697456492\textwidth}|>{\raggedright\arraybackslash}p{0.14022757697456492\textwidth}|}
+	\hline 
+	\rowcolor{lightgray}
+	\multicolumn{1}{|p{0.14022757697456492\textwidth}|}{\textbf{字段序号}} & \multicolumn{1}{p{0.14022757697456492\textwidth}|}{\textbf{字段名称}} & \multicolumn{1}{p{0.14022757697456492\textwidth}|}{\textbf{字段类型}} & \multicolumn{1}{p{0.14022757697456492\textwidth}|}{\textbf{必填项}} & \multicolumn{1}{p{0.14022757697456492\textwidth}|}{\textbf{字段说明/选项}} & \multicolumn{1}{p{0.14022757697456492\textwidth}|}{\textbf{OA 配置备注}} \\
+	\hline
+	\endfirsthead %1 第一页表头
+
+	\hline 
+	\rowcolor{lightgray}
+	\multicolumn{1}{|p{0.14022757697456492\textwidth}|}{\textbf{字段序号}} & \multicolumn{1}{p{0.14022757697456492\textwidth}|}{\textbf{字段名称}} & \multicolumn{1}{p{0.14022757697456492\textwidth}|}{\textbf{字段类型}} & \multicolumn{1}{p{0.14022757697456492\textwidth}|}{\textbf{必填项}} & \multicolumn{1}{p{0.14022757697456492\textwidth}|}{\textbf{字段说明/选项}} & \multicolumn{1}{p{0.14022757697456492\textwidth}|}{\textbf{OA 配置备注}} \\
+	\hline
+	\endhead %2 续页表头
+
+	\multicolumn{6}{|r|}{{接下页}} \\ 
+	\hline
+
+	\endfoot %3 除最后一页表尾
+	\endlastfoot  %4 最后一页表尾
+	1 & 文档名称 & 单行文本 & 是 & 填写待审核文档的全称，与文档实际名称一致 & 输入长度限制 50-100 字，避免缩写、歧义 \\ \hline
+	2 & 文档编号 & 单行文本 & 否 & 填写公司文档统一编号，确保唯一可追溯 & 无 \\ \hline
+	3 & 文档版本号 & 单行文本 & 是 & 填写文档当前版本，如“01”“02” & 统一版本号格式，便于后续追溯审核记录 \\ \hline
+	4 & 文档类型 & 下拉选择 & 是 & 选项：1.原理类文档 2.使用类文档 3.产品类文档 4.运维类文档 5.其他 & 可根据公司文档类型新增/删除选项 \\ \hline
+	5 & 负责部门 & 下拉选择 & 是 & 选项：系统内置的公司部门清单 & 无 \\ \hline
+	6 & 负责人员 & 下拉选择 & 是 & 选项：系统内置的人员清单 & 无 \\ \hline
+	7 & 审核类型 & 下拉选择 & 是 & 选项：1.新文档发布审核 2.文档重大修改审核 3.常规修订审核 4.合规性审核 & 无 \\ \hline
+	8 & 本次修改/新增内容说明 & 多行文本 & 是 & 明确说明：本次提交审核的文档新增内容、修改要点、修订原因，重点标注需审核的关键部分 & 输入长度限制 500-1000 字，支持换行、分段，便于审核人员快速定位重点 \\ \hline
+	9 & 文档附件 & 附件 & 是 & 上传待审核的完整文档（Word/PDF 格式优先），可附加修订记录、参考资料等 & 支持多附件上传，限制单个文件不超过 100M，建议上传可编辑版本便于审核批注 \\ \hline
+	10 & 要求完成审核时间 & 日期选择 & 是 & 选择各部门完成审核的截止日期，确保审核效率 & 支持日期 + 时间选择，默认显示当前日期 +3 个工作日 \\ \hline
+	11 & 发起审核人 & 单行文本（或 OA 关联用户） & 是 & 填写文档开发工程师姓名，建议配置 OA 自动关联当前登录用户 & 优先配置“关联 OA 用户”，无需手动填写 \\ \hline
+	12 & 产品管理部审核意见 & 多行文本 + 单选按钮 & 是（产品部审核人填写） & 单选选项：1.审核通过 2.审核驳回（需补充说明）；多行文本填写具体审核意见、修改建议 & 配置为“仅产品部审核人可见可填写”，所有人可查看审核结果 \\ \hline
+	13 & 内核研发部审核意见 & 多行文本 + 单选按钮 & 是（内核部审核人填写） & 单选选项：1.审核通过 2.审核驳回（需补充说明）；多行文本填写具体审核意见、修改建议 & 配置为“仅内核研发部审核人可见可填写”，所有人可查看审核结果 \\ \hline
+	14 & 技术服务部审核意见 & 多行文本 + 单选按钮 & 是（技术服务部审核人填写） & 单选选项：1.审核通过 2.审核驳回（需补充说明）；多行文本填写具体审核意见、修改建议 & 配置为“仅技术服务部审核人可见可填写”，所有人可查看审核结果 \\ \hline
+	15 & 审核意见汇总 & 多行文本 & 否（文档工程师填写） & 汇总各部门审核意见，明确修改方向、修改完成情况 & 无 \\ \hline
+	16 & 最终审核结果 & 下拉选择 & 是（文档工程师填写） & 选项：1.全部通过，定稿发布 2.部分修改，重新审核 3.审核驳回，终止流程 & 流程结束前必填，作为流程归档依据 \\ \hline
+	17 & 归档备注 & 多行文本 & 否 & 填写文档最终状态、发布时间、后续维护说明等，便于归档追溯 & 无 \\ \hline
+\end{longtable}
+
+
+\section{流程图}
+
+本流程共设 6 个核心节点，含多部门指派、并行审核、意见汇总、内容调整等关键环节，具体执行步骤如下：
+
+（1）<strong>申请人发起</strong>：文档开发工程师在 OA 系统填写标准化表单，上传待审核文档附件，正式发起审核流程；
+
+（2）<strong>部门人员指派</strong>：各部门领导完成对应审核人员加签指派；
+
+（3）<strong>部门内容审核</strong>：各部门被指派审核人线下完成文档审核，在 OA 系统填写审核意见并标注“审核通过/驳回”；
+
+（4）<strong>审核意见汇总</strong>：文档开发工程师收集、汇总各部门审核意见，梳理核心修改点；
+
+（5）<strong>文档内容调整</strong>：文档开发工程师反馈汇总意见至文档编纂人，待文档编纂人完成文档的内容修改、优化后，由文档开发工程师在 OA 系统上填写最终审核结果；
+
+（6）<strong>定稿发布</strong>：流程同步至各部门领导完成知会，文档正式定稿发布，流程归档结束。
+
+% **************************************
+\makeend
+\end{document}
